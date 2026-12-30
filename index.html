@@ -2,79 +2,301 @@
 <html lang="es" data-sitio="web">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: https://0.peerjs.com wss://0.peerjs.com; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Readapt_Exergames</title>
-<meta name="description" content="Once deportes que se juegan con tu movimiento, desde el teléfono o la computadora. Sin instalar nada.">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="carga.css?v=9b98a8bf">
+<link rel="stylesheet" href="estilos.css?v=bc7fc59b">
+<meta name="description" content="Panel de readaptación y once deportes que se juegan con el movimiento, en la computadora o en el teléfono. Sin instalar nada.">
 <meta name="theme-color" content="#06172d">
+<meta property="og:title" content="Readapt_Exergames">
+<meta property="og:description" content="Panel de readaptación y once deportes que se juegan con el movimiento, en la computadora o en el teléfono. Sin instalar nada.">
 <meta property="og:url" content="https://christophervalverdecorella-alt.github.io/Readapter_Games/">
 <meta property="og:image" content="https://christophervalverdecorella-alt.github.io/Readapter_Games/assets/vista.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Readapt_Exergames">
-<meta property="og:description" content="Once deportes que se juegan con tu movimiento. Sin instalar nada.">
-<link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icono-512.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="inicio.css?v=3ca07411">
-<link rel="modulepreload" href="juegos/chunk-HO7GV4JF.js">
-<link rel="modulepreload" href="juegos/chunk-BMTOW2RE.js">
+<link rel="modulepreload" href="juegos/chunk-7R53UGOR.js">
+<link rel="modulepreload" href="juegos/chunk-PIBPFFHL.js">
+<link rel="modulepreload" href="juegos/chunk-TJLKKIQQ.js">
+<link rel="modulepreload" href="juegos/chunk-UKWWDKOM.js">
+<link rel="modulepreload" href="juegos/chunk-MICWTRAD.js">
+<link rel="modulepreload" href="juegos/chunk-64RZTZ43.js">
 </head>
 <body>
+<script src="carga.js?v=5ce241c2"></script>
+<section id="ingreso">
+  <div class="marca-ingreso">
+    <img src="assets/marca.webp" alt="" width="86" height="86">
+    <div class="firma-pl">Readapt<span>_Exergames</span></div>
+  </div>
+  <div class="caja-ingreso">
+    <h1>Panel de readaptación</h1>
+    <p class="tenue">Selecciona al paciente para empezar, o regístralo si es su primera vez.</p>
+    <input id="buscar" placeholder="Buscar por nombre, expediente o lesión…" autocomplete="off">
+    <ul id="lista-pacientes" class="lista"></ul>
+    <button id="btn-nuevo" class="primario">+ Registrar paciente nuevo</button>
+    <button id="btn-probar-camara" disabled>Probar cámara sin paciente</button>
+    <a class="boton solo-web" href="jugar.html">🎮 Jugar sin registrar a nadie</a>
+    <div class="solo-web guardadas">
+      <p class="tenue" id="copia-estado"></p>
+      <div class="acciones"><button id="copia-guardar" class="chico">Guardar copia</button><button id="copia-abrir" class="chico">Abrir copia</button></div>
+      <input type="file" id="copia-archivo" accept=".zip,.json" hidden>
+    </div>
+  </div>
+  <div class="aliados"><img src="assets/performance-banner.webp" alt="UNA · CIEMHCAVI · CIDISAD · Rehab &amp; Readapt"></div>
+  <p class="solo-web tenue pie-ingreso">Las fichas, los ángulos y el video de la cámara se quedan en este equipo. <a href="licencias.txt">Licencias</a></p>
+</section>
+
 <header>
-  <img src="assets/marca.webp" alt="" width="56" height="56">
-  <h1 class="firma-pl">Readapt<span>_Exergames</span></h1>
+  <h1><img src="assets/marca.webp" alt=""><span class="firma-pl">Readapt<span>_Exergames</span></span></h1>
+  <div id="paciente-activo">Sin paciente seleccionado</div>
+  <button id="btn-cambiar" class="chico">Cambiar paciente</button>
+  <div id="sensor-estado" class="pildora mal">Teléfono desconectado</div>
 </header>
+
+<div id="aviso-version" class="oculto" role="status"></div>
+
+<nav>
+  <button data-tab="conexion" class="activa">1 · Conexión</button>
+  <button data-tab="pacientes">2 · Paciente</button>
+  <button data-tab="calibracion">3 · Calibración</button>
+  <button data-tab="controles">4 · Controles</button>
+  <button data-tab="sesion">5 · Sesión</button>
+  <button data-tab="deportes">6 · Deportes</button>
+</nav>
+
 <main>
-  <p id="lema">Elige un deporte y juega con tu movimiento.</p>
-  <div id="deportes"></div>
-  <p id="aviso" role="status"></p>
-  <footer>
-    <p>Juega con espacio libre alrededor y para si algo te duele.</p>
-    <p>El video de la cámara se procesa en tu equipo: no se graba ni se envía.</p>
-    <p><a href="licencias.txt">Licencias</a></p>
-  </footer>
-  <noscript>Activa JavaScript en el navegador para jugar.</noscript>
+    <section id="tab-conexion" class="tab activa">
+    <div class="tarjeta">
+      <h2>¿Con qué se mide el movimiento?</h2>
+      <div class="fuentes">
+        <button data-fuente="telefono">📱 Teléfono<small>Sujeto al cuerpo. Mide todas las articulaciones.</small></button>
+        <button data-fuente="camara">📷 Cámara<small>Sin nada puesto. Ves tu cuerpo en pantalla y mide los dos lados a la vez.</small></button>
+      </div>
+    </div>
+    <div class="fila solo-camara">
+      <div class="tarjeta ancha">
+        <h2>Tu movimiento en la cámara</h2>
+        <div class="marco-video"><canvas class="video-camara" width="640" height="480"></canvas><p class="video-mensaje"></p></div>
+        <div class="acciones">
+          <select id="cam-indice" class="corto"><option value="0">Cámara 1</option><option value="1">Cámara 2</option><option value="2">Cámara 3</option></select>
+          <button class="cam-encender primario">Encender cámara</button>
+          <button class="cam-flotante solo-windows">Ventana flotante</button>
+          <label class="check"><input type="checkbox" id="voz" checked> Indicaciones por voz</label>
+        </div>
+        <div class="solo-camara ajuste-camara">
+          <label>Modo de cámara<select class="modo-camara">
+            <option value="precision">Precisión</option>
+            <option value="equilibrado" selected>Equilibrado</option>
+            <option value="rendimiento">Rendimiento</option>
+          </select></label>
+          <p class="tenue ayuda-modo"></p>
+          <p class="datos-camara" title="Desde que la PC recibe la imagen hasta procesarla o enviar la última tecla. No incluye la pantalla ni el juego."></p>
+        </div>
+        <p class="tenue">El video se procesa en este equipo: no se graba ni se envía a internet. La cámara se apaga sola al cerrar el panel.</p>
+      </div>
+      <div class="tarjeta">
+        <h2>Ángulos en vivo</h2>
+        <table id="cam-angulos"><thead><tr><th>Movimiento</th><th>Derecho</th><th>Izquierdo</th></tr></thead><tbody></tbody></table>
+        <h3>Para que mida bien</h3>
+        <ul class="tenue">
+          <li>Aléjate hasta que se vea completa la articulación (1,5 a 3 m).</li>
+          <li>Que solo salga <b>una persona</b> en la imagen.</li>
+          <li>Buena luz de frente y ropa que no tape la articulación.</li>
+          <li>Flexión y extensión se miden mejor <b>de perfil</b>; abducción, <b>de frente</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fila solo-telefono">
+      <div class="tarjeta">
+        <h2>Conectar el teléfono</h2>
+        <div class="solo-web">
+          <div id="este-telefono" class="oculto">
+            <p>El sensor puede ser <b>este mismo teléfono</b>: sujétalo al cuerpo y deja la pantalla encendida.</p>
+            <button id="usar-este" class="primario">Usar este teléfono</button>
+          </div>
+          <p id="otro-telefono">Usa un teléfono como sensor. No hace falta que esté en la misma red.</p>
+          <button id="pedir-codigo">Unir un teléfono con un código</button>
+          <p id="pedir-estado" class="tenue" role="status"></p>
+        </div>
+        <div id="unir-telefono">
+          <ol>
+            <li class="solo-windows">Teléfono y PC en la <b>misma red Wi‑Fi</b>.</li>
+            <li>Escanea el código con la cámara del teléfono.</li>
+            <li class="solo-windows">Si aparece un aviso de seguridad: <i>Avanzado → Continuar</i> (es tu propia PC).</li>
+            <li>Toca <b>Conectar sensor</b> en el teléfono.</li>
+          </ol>
+          <div id="qr"></div>
+          <p><code id="url-telefono"></code></p>
+          <p class="tenue" id="ips"></p>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h2>Lectura en vivo</h2>
+        <div class="medida"><span id="vivo-inclinacion">--</span>°<small>inclinación (acelerómetro)</small></div>
+        <div class="medida"><span id="vivo-giro">--</span>°<small>giro (giroscopio)</small></div>
+        <button id="btn-reposo-1">Fijar posición de reposo (0°)</button>
+        <p class="tenue">Mueve el teléfono: los números deben cambiar. Si no cambian, revisa el permiso de movimiento en el teléfono.</p>
+      </div>
+    </div>
+  </section>
+
+    <section id="tab-pacientes" class="tab">
+    <div class="fila">
+      <div class="tarjeta ancha" id="ficha">
+        <h2>Ficha del paciente</h2>
+        <div class="rejilla">
+          <label>Nombre completo<input id="p-nombre"></label>
+          <label>Expediente / documento<input id="p-expediente"></label>
+          <label>Fecha de nacimiento<input id="p-nacimiento" type="date"></label>
+          <label>Teléfono de contacto<input id="p-contacto" type="tel"></label>
+          <label class="todo">Diagnóstico principal<input id="p-diagnostico" placeholder="p. ej. Tendinopatía del supraespinoso"></label>
+        </div>
+        <h3>Lesiones por articulación</h3>
+        <table id="tabla-lesiones">
+          <thead><tr><th>Articulación</th><th>Lado</th><th>Lesión / condición</th><th>Fecha</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="btn-lesion">+ Agregar lesión</button>
+        <h3>Observaciones</h3>
+        <textarea id="p-observaciones" rows="5" placeholder="Dolor, precauciones, rangos prohibidos, indicaciones del médico, evolución…"></textarea>
+        <div class="acciones">
+          <button id="btn-guardar-paciente" class="primario">Guardar</button>
+          <button id="btn-borrar-paciente" class="peligro">Borrar paciente</button>
+          <span id="guardado" class="tenue"></span>
+        </div>
+      </div>
+      <div class="tarjeta angosta">
+        <h2>Descargar información</h2>
+        <p class="tenue">Ficha, lesiones, observaciones, calibraciones y todas las sesiones.</p>
+        <div class="columna">
+          <button id="btn-reporte">📄 Reporte para imprimir / PDF</button>
+          <button id="btn-zip">📦 Datos completos (Excel/CSV, .zip)</button>
+        </div>
+        <p class="tenue solo-web">La ficha está solo en este navegador. Para no perderla o llevarla a otro equipo, usa «Guardar copia» en la pantalla de inicio (Cambiar paciente).</p>
+      </div>
+    </div>
+  </section>
+
+    <section id="tab-calibracion" class="tab">
+    <div class="tarjeta">
+      <h2>Calibración del rango de movimiento</h2>
+      <p class="tenue">Cada movimiento se calibra con el rango máximo <b>cómodo</b> del paciente. Los controles se activan con un % de ese rango, así el juego se adapta a su limitación. Los movimientos de las articulaciones lesionadas aparecen primero.</p>
+      <label class="check"><input type="checkbox" id="ver-todas"> Mostrar todas las articulaciones</label>
+      <table id="tabla-calibraciones">
+        <thead><tr><th>Articulación</th><th>Movimiento</th><th>Sensor</th><th>Rango calibrado</th><th id="col-direccion">Dirección</th><th>Fecha</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="tarjeta oculto" id="asistente">
+      <h2 id="asis-titulo"></h2>
+      <p id="asis-colocacion" class="aviso"></p>
+      <div class="fila solo-camara">
+        <div class="tarjeta"><div class="marco-video"><canvas class="video-camara" width="640" height="480"></canvas><p class="video-mensaje"></p></div></div>
+        <div class="tarjeta">
+          <p id="asis-guia" class="guia"></p>
+          <div class="medida"><span id="asis-pico-cam">0</span>°<small>máximo registrado</small></div>
+          <button id="asis-camara" class="primario">Calibrar (sin tocar la pantalla)</button>
+          <p class="tenue">Tienes 6 segundos para colocarte. Luego se fija el reposo y hay 10 segundos para llegar 2 o 3 veces a tu máximo cómodo, sin dolor.</p>
+        </div>
+      </div>
+      <div class="pasos">
+        <div class="paso solo-telefono" id="paso-1">
+          <b>Paso 1 · Reposo.</b> Coloca al paciente en la posición inicial y quieto.
+          <button id="asis-reposo">Fijar reposo</button>
+        </div>
+        <div class="paso solo-telefono" id="paso-2">
+          <b>Paso 2 · Rango máximo.</b> Pide al paciente llegar a su máximo cómodo (sin dolor) 2–3 veces.
+          <button id="asis-capturar">Iniciar captura</button>
+          <button id="asis-terminar" class="oculto">Terminar captura</button>
+          <div class="medida"><span id="asis-pico">0</span>°<small>máximo registrado</small></div>
+        </div>
+        <div class="paso" id="paso-3">
+          <b>Confirmar.</b> Puedes ajustar el valor a mano.
+          <input id="asis-valor" type="number" step="1"> °
+          <button id="asis-guardar" class="primario">Guardar calibración</button>
+          <button id="asis-cancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="tab-controles" class="tab">
+    <div class="tarjeta">
+      <h2>Juegos y controles</h2>
+      <div class="aviso solo-web">Aquí eliges qué articulaciones cuentan; en la pestaña 5 se miden y se cuentan las repeticiones. Para que el movimiento <b>pulse las teclas de otros juegos</b> (Mario, Guitar Hero…) hace falta el programa de Windows: una página web no puede manejar otros programas. <a href="https://github.com/christophervalverdecorella-alt/Readapter_Games/raw/main/Readapt_Exergames.exe">Descargar el programa de Windows</a></div>
+      <datalist id="juegos-sugeridos"><option value="https://ported2browser.com/?lang=es"></datalist>
+      <p class="tenue">Para cada juego elige con qué se juega (teléfono o cámara), qué articulaciones cuentan y qué tecla o botón activa cada movimiento. Las que no estén marcadas se ignoran aunque se muevan; las de borde amarillo tienen una lesión registrada. La flexión y la extensión son movimientos distintos.</p>
+      <div id="presets"></div>
+      <div class="acciones">
+        <button id="btn-preset">+ Agregar juego</button>
+        <button id="btn-guardar-presets" class="primario">Guardar juegos</button>
+        <span id="guardado-presets" class="tenue"></span>
+      </div>
+    </div>
+  </section>
+
+    <section id="tab-sesion" class="tab">
+    <div class="fila">
+      <div class="tarjeta">
+        <h2>Iniciar sesión</h2>
+        <label>Juego<select id="s-preset"></select></label>
+        <div class="campo"><span>Se juega con</span><div id="s-sensor"></div></div>
+        <div class="campo"><span>Articulaciones que cuentan</span><div id="s-articulaciones"></div><p id="s-consejo" class="tenue"></p></div>
+        <div class="solo-camara ajuste-camara">
+          <label>Modo de cámara<select class="modo-camara">
+            <option value="precision">Precisión</option>
+            <option value="equilibrado" selected>Equilibrado</option>
+            <option value="rendimiento">Rendimiento</option>
+          </select></label>
+          <p class="tenue ayuda-modo"></p>
+          <p class="datos-camara" title="Desde que la PC recibe la imagen hasta procesarla o enviar la última tecla. No incluye la pantalla ni el juego."></p>
+        </div>
+        <label class="check solo-windows"><input type="checkbox" id="s-prueba"> Modo prueba (no envía teclas al juego)</label>
+        <label class="solo-camara">Tiempo para colocarte<select id="s-espera"><option value="0">Empezar enseguida</option><option value="5">5 segundos</option><option value="10" selected>10 segundos</option><option value="20">20 segundos</option></select></label>
+        <div class="acciones">
+          <button id="s-reposo">Fijar reposo</button>
+          <button id="s-iniciar" class="primario">▶ Iniciar<span class="solo-windows"> y abrir juego</span></button>
+          <button id="s-detener" class="peligro" disabled>■ Detener</button>
+          <button class="cam-encender solo-camara">Encender cámara</button>
+          <button class="cam-flotante solo-camara solo-windows">Ventana flotante</button>
+        </div>
+        <p id="s-mensaje" class="aviso oculto"></p>
+        <p class="tenue solo-web">Mide el movimiento y cuenta las repeticiones de cada articulación. Deja esta página a la vista mientras dura la sesión.</p>
+        <p class="tenue solo-windows">Las teclas van a la ventana que tenga el foco: haz clic una vez dentro del juego después de abrirlo. Si el teléfono se desconecta o la cámara deja de verte, todas las teclas se sueltan.</p>
+        <p class="tenue solo-camara solo-windows">En Windows, el esqueleto aparece encima del juego al iniciar. Puedes mover la ventana. Al cerrarla se detiene la sesión.</p>
+      </div>
+      <div class="tarjeta ancha">
+        <h2>En vivo</h2>
+        <div class="solo-camara"><div class="marco-video"><canvas class="video-camara" width="640" height="480"></canvas><p class="video-mensaje"></p></div></div>
+        <div id="s-controles"></div>
+      </div>
+    </div>
+    <div class="tarjeta">
+      <h2>Historial de sesiones</h2>
+      <table id="tabla-sesiones">
+        <thead><tr><th>Fecha</th><th>Juego</th><th>Duración</th><th>Ángulo máximo</th><th>Repeticiones y resultado</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="tenue">Los datos completos (ángulo muestra a muestra) están en <span class="solo-windows"><code>datos/sesiones/*.csv</code></span><span class="solo-web">«Datos completos», en la pestaña 2</span>.</p>
+    </div>
+  </section>
+
+    <section id="tab-deportes" class="tab">
+    <div id="d-galeria" class="galeria"></div>
+    <div class="deportes">
+      <div class="tarjeta" id="d-opciones"></div>
+      <div class="tarjeta" id="d-resumen"></div>
+    </div>
+    <div class="tarjeta">
+      <h2>Últimas partidas</h2>
+      <table id="d-partidas"><thead><tr><th>Fecha</th><th>Juego</th><th>Resultado</th><th>Nivel</th><th>Detalle</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
 </main>
 
-<dialog id="opciones" aria-labelledby="nombre">
-  <form method="dialog">
-    <div id="portada"><img alt=""><button type="button" id="volver" aria-label="Volver a los deportes">←</button><h2 id="nombre"></h2></div>
-    <div id="campos">
-      <fieldset id="papeles"><legend>Papel</legend><div class="fila"></div></fieldset>
-      <fieldset><legend>¿Cómo quieres jugar?</legend>
-        <div id="controles">
-          <label data-control="camara"><input type="radio" name="fuente" value="camara"><b>📷</b><span>Con la cámara<small>El juego sigue tu cuerpo</small></span></label>
-          <label data-control="inclinacion"><input type="radio" name="fuente" value="inclinacion"><b>📱</b><span>Inclinando el teléfono<small>Lo llevas en la mano</small></span></label>
-          <label data-control="teclas"><input type="radio" name="fuente" value="teclas"><b></b><span></span></label>
-        </div>
-        <p id="consejo" class="nota" aria-live="polite"></p>
-      </fieldset>
-      <div class="pareja">
-        <label id="de-lado">Lado <select id="lado"></select></label>
-        <label>Nivel <select id="nivel"></select></label>
-      </div>
-      <fieldset><legend>Tu personaje</legend>
-        <div class="fila" id="personajes">
-          <label><input type="radio" name="yo" value="jugador"><img src="arte/retrato-jugador.webp" alt="">Jugador</label>
-          <label><input type="radio" name="yo" value="jugadora"><img src="arte/retrato-jugadora.webp" alt="">Jugadora</label>
-          <label><input type="radio" name="yo" value="mapache"><img src="arte/retrato-mapache.webp" alt="">Mapache</label>
-        </div>
-      </fieldset>
-      <div class="pareja">
-        <label>¿Cómo se cuenta? <select id="modalidad"></select></label>
-        <label data-de="n"><span></span> <select id="n"></select></label>
-        <label data-de="series">Series <select id="series"></select></label>
-        <label data-de="rivales">Rivales <select id="rivales"></select></label>
-        <label data-de="minutos">Minutos <select id="minutos"></select></label>
-        <label data-de="descanso">Descanso <select id="descanso"></select></label>
-        <label id="de-punteria">¿Quién apunta? <select id="apunta"><option value="juego">El juego</option><option value="mano">Yo con la mano</option></select></label>
-        <label id="de-equipo">Equipo <select id="equipo"></select></label>
-      </div>
-      <p id="plan" class="nota"></p>
-    </div>
-    <div id="pie"><button id="jugar" type="submit">Jugar</button></div>
-  </form>
-</dialog>
-<script type="module" src="inicio.js?v=1e01210b"></script>
+<script type="module" src="panel.js?v=d071893b"></script>
 </body>
 </html>

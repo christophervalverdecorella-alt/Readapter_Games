@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" data-sitio="web">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: https://0.peerjs.com wss://0.peerjs.com; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Readapt_Exergames · Sensor</title>
+<meta name="theme-color" content="#071120">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="telefono.css?v=2eae7a2a">
+<link rel="modulepreload" href="juegos/chunk-7R53UGOR.js">
+<link rel="modulepreload" href="juegos/chunk-PIBPFFHL.js">
+<link rel="modulepreload" href="juegos/chunk-64RZTZ43.js">
+</head>
+<body>
+<div class="marca"><img src="assets/marca.webp" alt="" width="48" height="48"><div>Readapt<span>_Exergames</span></div></div>
+<h1>Sensor de movimiento</h1>
+<form>
+  <label id="pedir">Código que aparece en el panel<input id="codigo" maxlength="7" placeholder="ABC 234" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <button id="iniciar">Conectar sensor</button>
+</form>
+<div id="estado" class="espera" role="status">Toca el botón para empezar</div>
+<div id="angulo">--°</div>
+<div id="giro"></div>
+<div id="nota">Coloca el teléfono en el brazalete y deja esta pantalla abierta. No se apagará mientras el sensor esté activo.</div>
+<script type="module" src="telefono.js?v=16037025"></script>
+</body>
+</html>
