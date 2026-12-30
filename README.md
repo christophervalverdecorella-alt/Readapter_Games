@@ -8,6 +8,8 @@
 
 <p align="center">Se abre con doble clic. Sin ZIP y sin instalación.</p>
 
+<p align="center"><b>¿Desde el teléfono?</b> <a href="https://christophervalverdecorella-alt.github.io/Readapter_Games/"><b>Juega en el navegador</b></a>, sin descargar nada.</p>
+
 ![Esquí y snowboard en una carrera de dos jugadores](imagenes/descenso.jpg)
 
 ## Para empezar
@@ -23,6 +25,16 @@ Usa un navegador reciente con WebGL 2. Se ha probado en Windows 11.
 
 - **«Windows protegió su PC» o «no se descarga habitualmente».** El programa no tiene firma digital. Si lo obtuviste de esta página, elige conservarlo y, al abrirlo, **Más información → Ejecutar de todas formas**.
 - **Permiso para acceder a la red.** Hace falta para usar el teléfono como sensor o jugar entre dos computadoras. Para jugar con la cámara de esa computadora puedes rechazarlo.
+
+## Desde el teléfono
+
+Abre [la versión del navegador](https://christophervalverdecorella-alt.github.io/Readapter_Games/) en Chrome o Safari y elige un deporte. Puedes jugar de tres maneras:
+
+- **Con la cámara.** Apoya el teléfono donde no se mueva y colócate a unos 2 metros. En iPhone hace falta iOS 16.4 o posterior.
+- **Inclinando el teléfono.** Lo llevas en la mano y primero mide hasta dónde llegas.
+- **Con el dedo.** Se desliza en cualquier parte de la pantalla.
+
+También funciona en una computadora, con la cámara o el teclado. Es para una sola persona y no usa fichas ni guarda sesiones: para eso está el programa de Windows. El vídeo se procesa en tu dispositivo y no se envía.
 
 ## Invitar a otra persona por Wi-Fi
 
