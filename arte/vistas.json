@@ -1,0 +1,17 @@
+{
+  "balonmano-lanzador": { "ojo": [0, 1.95, 10.6], "gira": 0, "campo": [-42, 42, -30, 21], "fov": 38, "mira": [0, 1.2, 0] },
+  "balonmano-portero": { "ojo": [0, 1.8, -3.6], "gira": 180, "campo": [-48, 48, -32, 28], "fov": 44, "mira": [0, 1.25, 3] },
+  "futsal-lanzador": { "ojo": [0, 2.0, 11.4], "gira": 0, "campo": [-42, 42, -30, 21], "fov": 38, "mira": [0, 1.1, 0] },
+  "futsal-portero": { "ojo": [0, 1.8, -3.6], "gira": 180, "campo": [-48, 48, -32, 28], "fov": 44, "mira": [0, 1.25, 3] },
+  "voleibol-sacador": { "ojo": [0.9, 2.5, 13.4], "gira": 0, "campo": [-43, 43, -29, 22], "fov": 40, "mira": [0, 0.95, 0] },
+  "voleibol-bloqueador": { "ojo": [0, 2.0, 2.7], "gira": 0, "campo": [-50, 50, -28, 34], "fov": 50, "mira": [0, 2.2, -1] },
+  "futbol-lanzador": { "ojo": [0, 2.0, 16.2], "gira": 0, "campo": [-42, 42, -27, 23], "fov": 38, "mira": [0, 0.7, 0] },
+  "futbol-portero": { "ojo": [0, 2.0, -6.9], "gira": 180, "campo": [-46, 46, -28, 27], "fov": 40, "mira": [0, 1.45, 4] },
+  "tenis-jugador": { "ojo": [0, 2.7, 15.6], "gira": 0, "campo": [-43, 43, -30, 20], "fov": 40, "mira": [0, 1.0, 0] },
+  "padel-jugador": { "ojo": [0, 2.7, 13.4], "gira": 0, "campo": [-44, 44, -31, 23], "fov": 42, "mira": [0, 1.2, 0] },
+  "golf-tee": { "ojo": [0.5, 1.75, 4.6], "gira": 0, "campo": [-43, 43, -29, 27], "fov": 40, "mira": [0, 1.35, 0] },
+  "golf-green": { "ojo": [0, 2.5, 13.5], "gira": 0, "campo": [-42, 42, -29, 24], "fov": 38, "mira": [0, 1.1, 0] },
+  "arco-arquero": { "ojo": [0.75, 1.85, 2.9], "gira": 0, "campo": [-43, 43, -29, 27], "fov": 40, "mira": [0.35, 1.45, 0] },
+  "esqui-eslalon": { "ojo": [0, 60, 0], "gira": 0, "campo": [-60, 60, -30, 30], "fov": 50, "mira": [0, 58, -30] },
+  "baloncesto-tirador": { "ojo": [0, 1.85, 5.5], "gira": 0, "campo": [-85, 85, -16, 44], "ancho": 3000, "fov": 50, "mira": [0, 2.35, 0] }
+}

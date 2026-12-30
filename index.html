@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es" data-sitio="web">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Readapt_Exergames</title>
+<meta name="description" content="Once deportes que se juegan con tu movimiento, desde el teléfono o la computadora. Sin instalar nada.">
+<meta name="theme-color" content="#06172d">
+<meta property="og:url" content="https://christophervalverdecorella-alt.github.io/Readapter_Games/">
+<meta property="og:image" content="https://christophervalverdecorella-alt.github.io/Readapter_Games/assets/vista.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Readapt_Exergames">
+<meta property="og:description" content="Once deportes que se juegan con tu movimiento. Sin instalar nada.">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icono-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="inicio.css?v=3ca07411">
+<link rel="modulepreload" href="juegos/chunk-HO7GV4JF.js">
+<link rel="modulepreload" href="juegos/chunk-BMTOW2RE.js">
+</head>
+<body>
+<header>
+  <img src="assets/marca.webp" alt="" width="56" height="56">
+  <h1 class="firma-pl">Readapt<span>_Exergames</span></h1>
+</header>
+<main>
+  <p id="lema">Elige un deporte y juega con tu movimiento.</p>
+  <div id="deportes"></div>
+  <p id="aviso" role="status"></p>
+  <footer>
+    <p>Juega con espacio libre alrededor y para si algo te duele.</p>
+    <p>El video de la cámara se procesa en tu equipo: no se graba ni se envía.</p>
+    <p><a href="licencias.txt">Licencias</a></p>
+  </footer>
+  <noscript>Activa JavaScript en el navegador para jugar.</noscript>
+</main>
+
+<dialog id="opciones" aria-labelledby="nombre">
+  <form method="dialog">
+    <div id="portada"><img alt=""><button type="button" id="volver" aria-label="Volver a los deportes">←</button><h2 id="nombre"></h2></div>
+    <div id="campos">
+      <fieldset id="papeles"><legend>Papel</legend><div class="fila"></div></fieldset>
+      <fieldset><legend>¿Cómo quieres jugar?</legend>
+        <div id="controles">
+          <label data-control="camara"><input type="radio" name="fuente" value="camara"><b>📷</b><span>Con la cámara<small>El juego sigue tu cuerpo</small></span></label>
+          <label data-control="inclinacion"><input type="radio" name="fuente" value="inclinacion"><b>📱</b><span>Inclinando el teléfono<small>Lo llevas en la mano</small></span></label>
+          <label data-control="teclas"><input type="radio" name="fuente" value="teclas"><b></b><span></span></label>
+        </div>
+        <p id="consejo" class="nota" aria-live="polite"></p>
+      </fieldset>
+      <div class="pareja">
+        <label id="de-lado">Lado <select id="lado"></select></label>
+        <label>Nivel <select id="nivel"></select></label>
+      </div>
+      <fieldset><legend>Tu personaje</legend>
+        <div class="fila" id="personajes">
+          <label><input type="radio" name="yo" value="jugador"><img src="arte/retrato-jugador.webp" alt="">Jugador</label>
+          <label><input type="radio" name="yo" value="jugadora"><img src="arte/retrato-jugadora.webp" alt="">Jugadora</label>
+          <label><input type="radio" name="yo" value="mapache"><img src="arte/retrato-mapache.webp" alt="">Mapache</label>
+        </div>
+      </fieldset>
+      <div class="pareja">
+        <label>¿Cómo se cuenta? <select id="modalidad"></select></label>
+        <label data-de="n"><span></span> <select id="n"></select></label>
+        <label data-de="series">Series <select id="series"></select></label>
+        <label data-de="rivales">Rivales <select id="rivales"></select></label>
+        <label data-de="minutos">Minutos <select id="minutos"></select></label>
+        <label data-de="descanso">Descanso <select id="descanso"></select></label>
+        <label id="de-punteria">¿Quién apunta? <select id="apunta"><option value="juego">El juego</option><option value="mano">Yo con la mano</option></select></label>
+        <label id="de-equipo">Equipo <select id="equipo"></select></label>
+      </div>
+      <p id="plan" class="nota"></p>
+    </div>
+    <div id="pie"><button id="jugar" type="submit">Jugar</button></div>
+  </form>
+</dialog>
+<script type="module" src="inicio.js?v=1e01210b"></script>
+</body>
+</html>

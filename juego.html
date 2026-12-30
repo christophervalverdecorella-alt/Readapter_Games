@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" data-sitio="web">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juego · Readapt_Exergames</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="carga.css?v=9b98a8bf">
+<link rel="stylesheet" href="juego.css?v=5d089422">
+<link rel="modulepreload" href="juegos/chunk-74MZSOIX.js">
+<link rel="modulepreload" href="juegos/chunk-EIYXCFRQ.js">
+<link rel="modulepreload" href="juegos/chunk-GAPDCGWD.js">
+<link rel="modulepreload" href="juegos/chunk-KMCA4PP7.js">
+<link rel="modulepreload" href="juegos/chunk-BMTOW2RE.js">
+</head>
+<body>
+<script src="carga.js?v=f1377877"></script>
+<canvas id="cancha"></canvas>
+
+<div id="tablero">
+  <div id="marcador" class="caja">
+    <small id="unidad"></small>
+    <div><b id="aciertos">0</b><span id="total"></span></div>
+    <div id="segmentos" class="rayas"></div>
+    <small id="etapa"></small>
+    <small id="nivel-juego"></small>
+  </div>
+  <div id="rival" class="caja oculto">
+    <small id="rival-nombre"></small>
+    <div><b id="rival-aciertos">0</b></div>
+    <div id="rival-segmentos" class="rayas"></div>
+  </div>
+</div>
+<div id="turno" class="caja oculto" aria-live="polite"><strong></strong><span></span></div>
+<div id="velocidad" class="caja oculto"><b>0</b> km/h</div>
+<div id="resultado"></div>
+<div id="instruccion"></div>
+
+<div id="medidor" class="oculto">
+  <div id="escala"><div id="zona"><div id="centro"></div></div><div id="nivel"></div><div id="maximo"></div></div>
+  <div id="porcentaje">0%</div>
+</div>
+<button id="pausa" class="oculto" title="Tecla Esc">⏸ Pausa</button>
+
+<div id="espejo" class="oculto">
+  <canvas id="video" width="400" height="300"></canvas>
+  <div id="seguimiento"><span id="punto"></span><b id="siguiendo"></b></div>
+</div>
+
+<div id="pantalla">
+  <div class="caja">
+    <div id="estrellas" class="oculto"></div>
+    <img id="trofeo" class="oculto" src="arte/trofeo.webp" alt="Trofeo">
+    <div id="duelo" class="oculto">
+      <figure><canvas id="cara-yo" width="260" height="260"></canvas><figcaption id="nombre-yo"></figcaption></figure>
+      <b>VS</b>
+      <figure><canvas id="cara-rival" width="260" height="260"></canvas><strong id="overall-rival"></strong><figcaption id="nombre-rival"></figcaption></figure>
+    </div>
+    <h1 id="titulo">Cargando…</h1>
+    <p id="texto"></p>
+    <ol id="camino" class="oculto"></ol>
+    <div id="tarjeta" class="oculto"></div>
+    <div id="cuenta" class="oculto"></div>
+    <div id="dificultad" class="oculto">
+      <b id="overall-numero"></b>
+      <label for="overall">Nivel <span id="overall-nivel"></span></label>
+      <input id="overall" type="range" min="40" max="99">
+      <small id="overall-fijo"></small>
+    </div>
+    <div class="botones">
+      <button id="empezar" disabled>Empezar</button>
+      <button id="medir" class="oculto">Medir de nuevo mi alcance</button>
+      <button id="terminar" class="oculto">Terminar y guardar</button>
+      <button id="salir">Salir</button>
+    </div>
+  </div>
+</div>
+<div id="cortina"><i class="una"></i><i class="cidisad"></i></div>
+<script type="module" src="juegos/partida.js?v=08d3628b"></script>
+</body>
+</html>
