@@ -7,14 +7,16 @@
 <title>Juego · Readapt_Exergames</title>
 <link rel="icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="carga.css?v=9b98a8bf">
-<link rel="stylesheet" href="juego.css?v=5d089422">
+<link rel="stylesheet" href="juego.css?v=d02aca82">
+<link rel="stylesheet" href="sintomas.css?v=edf4d704">
 <link rel="modulepreload" href="juegos/chunk-74MZSOIX.js">
-<link rel="modulepreload" href="juegos/chunk-EIYXCFRQ.js">
-<link rel="modulepreload" href="juegos/chunk-5TYILBL5.js">
-<link rel="modulepreload" href="juegos/chunk-N56QIZZB.js">
+<link rel="modulepreload" href="juegos/chunk-DQG7BZDL.js">
+<link rel="modulepreload" href="juegos/chunk-ZD5UQWIM.js">
+<link rel="modulepreload" href="juegos/chunk-QYPHIGGU.js">
 <link rel="modulepreload" href="juegos/chunk-MICWTRAD.js">
-<link rel="modulepreload" href="juegos/chunk-TJLKKIQQ.js">
+<link rel="modulepreload" href="juegos/chunk-4O4VBJJ2.js">
 <link rel="modulepreload" href="juegos/chunk-UKWWDKOM.js">
+<link rel="modulepreload" href="juegos/chunk-W6NCPDPT.js">
 <link rel="modulepreload" href="juegos/chunk-64RZTZ43.js">
 </head>
 <body>
@@ -44,7 +46,11 @@
   <div id="escala"><div id="zona"><div id="centro"></div></div><div id="nivel"></div><div id="maximo"></div></div>
   <div id="porcentaje">0%</div>
 </div>
-<button id="pausa" class="oculto" title="Tecla Esc">⏸ Pausa</button>
+<div id="mandos" class="oculto">
+  <button id="duele" title="Tecla D">✋ Me duele</button>
+  <button id="pausa" title="Tecla Esc">⏸ Pausa</button>
+</div>
+<div id="limite" class="oculto" role="alert"><b>✋ Vuelve despacio</b><span></span></div>
 
 <div id="espejo" class="oculto">
   <canvas id="video" width="400" height="300"></canvas>
@@ -65,6 +71,7 @@
     <ol id="camino" class="oculto"></ol>
     <div id="tarjeta" class="oculto"></div>
     <div id="cuenta" class="oculto"></div>
+    <div id="sintomas" class="oculto"></div>
     <div id="dificultad" class="oculto">
       <b id="overall-numero"></b>
       <label for="overall">Nivel <span id="overall-nivel"></span></label>
@@ -75,11 +82,12 @@
       <button id="empezar" disabled>Empezar</button>
       <button id="medir" class="oculto">Medir de nuevo mi alcance</button>
       <button id="terminar" class="oculto">Terminar y guardar</button>
+      <button id="me-duele" class="oculto">✋ Me duele</button>
       <button id="salir">Salir</button>
     </div>
   </div>
 </div>
 <div id="cortina"><i class="una"></i><i class="cidisad"></i></div>
-<script type="module" src="juegos/partida.js?v=567620f6"></script>
+<script type="module" src="juegos/partida.js?v=79da100f"></script>
 </body>
 </html>

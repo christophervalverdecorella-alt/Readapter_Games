@@ -7,7 +7,8 @@
 <title>Readapt_Exergames</title>
 <link rel="icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="carga.css?v=9b98a8bf">
-<link rel="stylesheet" href="estilos.css?v=bc7fc59b">
+<link rel="stylesheet" href="estilos.css?v=547e296c">
+<link rel="stylesheet" href="sintomas.css?v=edf4d704">
 <meta name="description" content="Panel de readaptación y once deportes que se juegan con el movimiento, en la computadora o en el teléfono. Sin instalar nada.">
 <meta name="theme-color" content="#06172d">
 <meta property="og:title" content="Readapt_Exergames">
@@ -19,9 +20,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="modulepreload" href="juegos/chunk-7R53UGOR.js">
 <link rel="modulepreload" href="juegos/chunk-PIBPFFHL.js">
-<link rel="modulepreload" href="juegos/chunk-TJLKKIQQ.js">
+<link rel="modulepreload" href="juegos/chunk-MTD7FK56.js">
+<link rel="modulepreload" href="juegos/chunk-4O4VBJJ2.js">
 <link rel="modulepreload" href="juegos/chunk-UKWWDKOM.js">
 <link rel="modulepreload" href="juegos/chunk-MICWTRAD.js">
+<link rel="modulepreload" href="juegos/chunk-W6NCPDPT.js">
 <link rel="modulepreload" href="juegos/chunk-64RZTZ43.js">
 </head>
 <body>
@@ -65,6 +68,7 @@
   <button data-tab="controles">4 · Controles</button>
   <button data-tab="sesion">5 · Sesión</button>
   <button data-tab="deportes">6 · Deportes</button>
+  <button data-tab="evolucion">7 · Evolución</button>
 </nav>
 
 <main>
@@ -160,8 +164,15 @@
           <tbody></tbody>
         </table>
         <button id="btn-lesion">+ Agregar lesión</button>
+        <h3>Límites médicos</h3>
+        <p class="tenue">Los grados que el paciente no debe pasar, contados desde la posición inicial, como al calibrar. Ningún juego pedirá más y el programa avisa si se pasa por más de 5° (menos puede ser error de la medida).</p>
+        <table id="tabla-limites">
+          <thead><tr><th>Movimiento</th><th>Lado</th><th>Máximo (°)</th><th>Motivo</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="btn-limite">+ Agregar límite</button>
         <h3>Observaciones</h3>
-        <textarea id="p-observaciones" rows="5" placeholder="Dolor, precauciones, rangos prohibidos, indicaciones del médico, evolución…"></textarea>
+        <textarea id="p-observaciones" rows="5" placeholder="Precauciones, indicaciones del médico, evolución…"></textarea>
         <div class="acciones">
           <button id="btn-guardar-paciente" class="primario">Guardar</button>
           <button id="btn-borrar-paciente" class="peligro">Borrar paciente</button>
@@ -170,7 +181,7 @@
       </div>
       <div class="tarjeta angosta">
         <h2>Descargar información</h2>
-        <p class="tenue">Ficha, lesiones, observaciones, calibraciones y todas las sesiones.</p>
+        <p class="tenue">Ficha, lesiones, límites, calibraciones, evolución y todas las sesiones.</p>
         <div class="columna">
           <button id="btn-reporte">📄 Reporte para imprimir / PDF</button>
           <button id="btn-zip">📦 Datos completos (Excel/CSV, .zip)</button>
@@ -193,6 +204,7 @@
     <div class="tarjeta oculto" id="asistente">
       <h2 id="asis-titulo"></h2>
       <p id="asis-colocacion" class="aviso"></p>
+      <p id="asis-limite" class="alerta"></p>
       <div class="fila solo-camara">
         <div class="tarjeta"><div class="marco-video"><canvas class="video-camara" width="640" height="480"></canvas><p class="video-mensaje"></p></div></div>
         <div class="tarjeta">
@@ -256,10 +268,13 @@
         </div>
         <label class="check solo-windows"><input type="checkbox" id="s-prueba"> Modo prueba (no envía teclas al juego)</label>
         <label class="solo-camara">Tiempo para colocarte<select id="s-espera"><option value="0">Empezar enseguida</option><option value="5">5 segundos</option><option value="10" selected>10 segundos</option><option value="20">20 segundos</option></select></label>
+        <div id="s-antes" class="sintomas"><b>Antes de empezar <span>(opcional)</span></b><div></div></div>
+        <div id="s-despues" class="sintomas oculto"><b></b><p class="tenue"></p><div></div><button id="s-listo" class="chico">Listo</button></div>
         <div class="acciones">
           <button id="s-reposo">Fijar reposo</button>
           <button id="s-iniciar" class="primario">▶ Iniciar<span class="solo-windows"> y abrir juego</span></button>
           <button id="s-detener" class="peligro" disabled>■ Detener</button>
+          <button id="s-duele" class="peligro" disabled title="Detiene la sesión y anota cuándo y con qué ángulo le dolió">✋ Me duele</button>
           <button class="cam-encender solo-camara">Encender cámara</button>
           <button class="cam-flotante solo-camara solo-windows">Ventana flotante</button>
         </div>
@@ -270,6 +285,7 @@
       </div>
       <div class="tarjeta ancha">
         <h2>En vivo</h2>
+        <p id="s-limite" class="alerta" role="alert"></p>
         <div class="solo-camara"><div class="marco-video"><canvas class="video-camara" width="640" height="480"></canvas><p class="video-mensaje"></p></div></div>
         <div id="s-controles"></div>
       </div>
@@ -295,8 +311,23 @@
       <table id="d-partidas"><thead><tr><th>Fecha</th><th>Juego</th><th>Resultado</th><th>Nivel</th><th>Detalle</th></tr></thead><tbody></tbody></table>
     </div>
   </section>
+
+    <section id="tab-evolucion" class="tab">
+    <div class="tarjeta">
+      <h2>Evolución del rango</h2>
+      <p class="tenue">Todas las calibraciones quedan guardadas, no solo la última. Aquí se ve cómo cambia cada movimiento y hasta dónde llegó en los juegos. Un cambio de menos de 5° puede ser solo error de la medida.</p>
+      <div id="e-rangos" class="graficas"></div>
+      <p id="e-solas" class="tenue"></p>
+    </div>
+    <div class="tarjeta">
+      <h2>Dolor y esfuerzo</h2>
+      <p class="tenue">Lo que contestó el paciente antes y después de cada sesión, de 0 a 10.</p>
+      <div id="e-sintomas" class="graficas"></div>
+      <ul id="e-avisos"></ul>
+    </div>
+  </section>
 </main>
 
-<script type="module" src="panel.js?v=d071893b"></script>
+<script type="module" src="panel.js?v=b7582c94"></script>
 </body>
 </html>
