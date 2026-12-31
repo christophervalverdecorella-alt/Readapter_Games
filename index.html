@@ -21,7 +21,7 @@
 <link rel="modulepreload" href="juegos/chunk-7R53UGOR.js">
 <link rel="modulepreload" href="juegos/chunk-PIBPFFHL.js">
 <link rel="modulepreload" href="juegos/chunk-MTD7FK56.js">
-<link rel="modulepreload" href="juegos/chunk-4O4VBJJ2.js">
+<link rel="modulepreload" href="juegos/chunk-K75KP6S5.js">
 <link rel="modulepreload" href="juegos/chunk-UKWWDKOM.js">
 <link rel="modulepreload" href="juegos/chunk-MICWTRAD.js">
 <link rel="modulepreload" href="juegos/chunk-W6NCPDPT.js">
@@ -184,7 +184,10 @@
         <p class="tenue">Ficha, lesiones, límites, calibraciones, evolución y todas las sesiones.</p>
         <div class="columna">
           <button id="btn-reporte">📄 Reporte para imprimir / PDF</button>
-          <button id="btn-zip">📦 Datos completos (Excel/CSV, .zip)</button>
+          <button id="btn-zip">📦 Datos completos (Excel y CSV, .zip)</button>
+          <label class="solo-web">Decimales de los CSV, como en tu Excel
+            <select id="decimal"><option value=".">97.5</option><option value=",">97,5</option></select>
+          </label>
         </div>
         <p class="tenue solo-web">La ficha está solo en este navegador. Para no perderla o llevarla a otro equipo, usa «Guardar copia» en la pantalla de inicio (Cambiar paciente).</p>
       </div>
@@ -296,7 +299,7 @@
         <thead><tr><th>Fecha</th><th>Juego</th><th>Duración</th><th>Ángulo máximo</th><th>Repeticiones y resultado</th></tr></thead>
         <tbody></tbody>
       </table>
-      <p class="tenue">Los datos completos (ángulo muestra a muestra) están en <span class="solo-windows"><code>datos/sesiones/*.csv</code></span><span class="solo-web">«Datos completos», en la pestaña 2</span>.</p>
+      <p class="tenue">El ángulo de cada momento de la sesión va en «Datos completos», en la pestaña 2.</p>
     </div>
   </section>
 
@@ -328,6 +331,6 @@
   </section>
 </main>
 
-<script type="module" src="panel.js?v=b7582c94"></script>
+<script type="module" src="panel.js?v=a837f15f"></script>
 </body>
 </html>
